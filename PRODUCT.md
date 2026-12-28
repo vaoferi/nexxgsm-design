@@ -34,6 +34,7 @@ The landing combines a short product choice, Dell-specific password triage, and 
 ## Capabilities and Constraints
 
 - Product choices: Reset Tool ($28.20), Remove Tool ($17.45), and Recovery Service ($49.99).
+- The purchase flow mirrors nexxgsm.com: the customer copies the full on-screen System Number (7 characters, dash, 4-character suffix), gets a free suffix check (8FC8, CF1B, 3FE2, 1B58, 9ABE, E7A8) before payment, and receives the master password and instructions by email. The buy card states the exclusions (no Windows sign-in, HDD/SSD, BitLocker; Master Password Lockout may block recovery) and the recheck-or-refund path.
 - Product cards use `data-pick` and must visibly synchronize the chosen product with the buy/payment area.
 - Direct contact is Telegram `@vaoferi` and WhatsApp `+380976584210`; the contact form posts to FormSubmit for `vaoferi@gmail.com` (requires owner email confirmation once). The PayPal button currently exposes an inline “coming soon” state rather than pretending checkout is live.
 - Eight Dell BIOS guides and FAQPage structured data explain password types, code suffixes, privacy, and recovery limits.

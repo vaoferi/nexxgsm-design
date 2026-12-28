@@ -53,9 +53,12 @@ async (page) => {
       const tg = Array.from(document.querySelectorAll('a[href*="t.me"]')).map(a => a.getAttribute('href'));
       const wa = Array.from(document.querySelectorAll('a[href*="wa.me"]')).map(a => a.getAttribute('href'));
       const html = document.documentElement.outerHTML;
+      // wa.me allowed shapes: bare number, or the same number with a prefilled
+      // ?text= message (the "send a photo of your screen" pattern from the source).
+      const waOk = h => h === 'https://wa.me/380976584210' || h.startsWith('https://wa.me/380976584210?');
       if (html.includes('BiosZone_bot')) errs.push('legacy BiosZone_bot still present');
       if (tg.length < 3 || tg.some(h => h !== 'https://t.me/vaoferi')) errs.push(`telegram links: ${JSON.stringify(tg)}`);
-      if (wa.length < 3 || wa.some(h => h !== 'https://wa.me/380976584210')) errs.push(`whatsapp links: ${JSON.stringify(wa)}`);
+      if (wa.length < 3 || wa.some(h => !waOk(h))) errs.push(`whatsapp links: ${JSON.stringify(wa)}`);
 
       const form = document.querySelector('form.contact-form');
       if (!form) errs.push('contact form missing');
