@@ -1,10 +1,21 @@
 # SPEC.md — поточний стан проєкту NexxGSM Design
 
-Оновлено: 2026-09-11. Формат — за розділом 5 AGENTS.md.
+Оновлено: 2026-09-11 (ітерація контактів і форми: 2026-12-28). Формат — за розділом 5 AGENTS.md.
 
 ---
 
-**Ціль:** публічний лендінг «Dell BIOS Unlock Tool» (NexxGSM Service Point S.R.L.), який конвертує відвідувача в покупку коду ($28.20) або звернення через Telegram-бот; далі — мовні/культурні копії з канонічної версії.
+**Поточна ітерація (2026-12-28) — перев'язка контактів і форма зворотного зв'язку:**
+
+- **Ціль:** усі публічні поверхні ведуть до власника (`@vaoferi` у Telegram, `+380976584210` у WhatsApp), а відвідувач має форму, яка доставляє лист на `vaoferi@gmail.com`.
+- **Контекст:** продакшн — `vaoferi/biosunlocktool` (Cloudflare Pages), канон — `versions/en-US-landing/`; обидва репо оновлено до Start Here `4.0.0 @ f4317b4`, `biosunlocktool/PROJECT_RULES.md` створено.
+- **Що змінюємо:** `https://t.me/BiosZone_bot` → `https://t.me/vaoferi`, `@BiosZone_bot` → `@vaoferi`; додаємо `.btn-whatsapp` (`https://wa.me/380976584210`) у hero, buy-блок і новий контактний рядок футера; додаємо секцію `#contact` із формою `action="https://formsubmit.co/vaoferi@gmail.com" method="POST"` (Name, Email, Message + застереження не надсилати повні коди/Service Tag); оновлюємо локальні тексти `de-DE`, `pl-PL`, `af-ZA`, `india-language.js`, CSS-штамп і документацію.
+- **Що не змінюємо:** бренд BIOS ZONE / NexxGSM, ціни, тарифи, гайди, теми ринків, архітектуру без бекенду.
+- **Ризики:** FormSubmit вимагає одноразової активації підтвердженням на `vaoferi@gmail.com` — до неї листи не приходять; дані форми проходять через третю сторону, тому застереження про приватність обов'язкове; додаткова кнопка в hero і нова форма потребують перевірки geometry на всіх breakpoint-ах; зміна CSS без оновлення `?v=` може віддати старий стиль із CF-кешу.
+- **Перевірка:** `verify.py check-central` у двох репо, `git diff --check`, `npm run build`, browser QA на NAS `18080` (affected surface × 10 canonical viewport states), automated geometry/overflow sweep, sync-перевірка канону з CF-копіями, push у `main`, Cloudflare Action, smoke test на `biosunlocktool.com` і ринкових субдоменах. Реальну відправку листа не виконуємо без дозволу власника (зовнішній ефект).
+
+---
+
+**Ціль:** публічний лендінг «Dell BIOS Unlock Tool» (NexxGSM Service Point S.R.L.), який конвертує відвідувача в покупку коду ($28.20) або прямий зв'язок із власником (Telegram `@vaoferi`, WhatsApp `+380976584210`, форма на `vaoferi@gmail.com`); далі — мовні/культурні копії з канонічної версії.
 
 **Контекст:** одна канонічна версія `versions/en-US-landing/` (стратегія «довести до результату → розмножити»). **Платформене рішення (2026-09-09):** продакшн переїхав на **Cloudflare Pages** під бойовим доменом **https://biosunlocktool.com/** — монорепо `vaoferi/biosunlocktool` з i18n-версіями та короткими market-subdomains: `us`/`ca`/`in` → canonical English landing, `de` → de-DE, `pl` → pl-PL, `af` → af-ZA; `in` вмикає India-атмосферу й явний Hindi toggle, старий `en-IN` лишається legacy stub без маршрутизації. Free план дає Universal SSL. **Міграція виконана (2026-09-09): Pages прийняв трафік — https://biosunlocktool.com/ це основний продакшн.** NAS **http://nlmhelp.keenetic.link:18080/** (bind-mount, редагування = миттєвий ефект) — тестовий поверх: уся перевірка змін перед деплоєм робиться там; у прод розкочується лише перевірене (синк канону → preflight → push → зелений Action → smoke test). Станом на 2026-09-11 останні Actions падають із Cloudflare API error `10000` через CI secret; локальний Wrangler deploy є тимчасовим fallback. Деталі — `README.md` (Production) та `docs/architecture-decisions.md`. Правила роботи агента — `AGENTS.md`.
 

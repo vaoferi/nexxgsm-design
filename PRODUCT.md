@@ -22,7 +22,7 @@ BIOS ZONE explains the Dell BIOS-password problem, helps a visitor identify the 
 
 ## Positioning
 
-The landing combines a short product choice, Dell-specific password triage, and an immediate Telegram handoff. It does not promise that every Dell or every password type is recoverable; the guides explicitly preserve model- and lockout-dependent limits.
+The landing combines a short product choice, Dell-specific password triage, and direct contact with the owner via Telegram, WhatsApp, or an email form. It does not promise that every Dell or every password type is recoverable; the guides explicitly preserve model- and lockout-dependent limits.
 
 ## Operating Context
 
@@ -35,12 +35,12 @@ The landing combines a short product choice, Dell-specific password triage, and 
 
 - Product choices: Reset Tool ($28.20), Remove Tool ($17.45), and Recovery Service ($49.99).
 - Product cards use `data-pick` and must visibly synchronize the chosen product with the buy/payment area.
-- Telegram is the available live handoff; the PayPal button currently exposes an inline “coming soon” state rather than pretending checkout is live.
+- Direct contact is Telegram `@vaoferi` and WhatsApp `+380976584210`; the contact form posts to FormSubmit for `vaoferi@gmail.com` (requires owner email confirmation once). The PayPal button currently exposes an inline “coming soon” state rather than pretending checkout is live.
 - Eight Dell BIOS guides and FAQPage structured data explain password types, code suffixes, privacy, and recovery limits.
 - Polish production preserves the same information architecture and product promises while translating the primary conversion UI; its background is intentionally a separate cultural experiment, not a literal flag treatment.
 - German production preserves the same information architecture and product promises while translating the primary conversion UI; its background uses a distinct engineering-blueprint direction rather than a literal flag treatment.
 - Desktop/wide screens may use a transparent Three.js monitor-and-keyboard scene; mobile must retain a visual effect without depending on WebGL.
-- No secrets, customer identifiers, full device codes, or invented testimonials may be added to the public page.
+- No secrets, customer identifiers, full device codes, or invented testimonials may be added to the public page (including the contact form — its privacy note explicitly asks visitors to keep full Dell codes in private chats).
 - Static content is edited in files; there is no admin-to-frontend CMS data flow in this project.
 
 ## Brand Commitments
